@@ -25,6 +25,18 @@ export function PortalHero() {
     </header>
   );
 }
+export function PortalDownloads() {
+  return (
+    <section className="portal-stores" aria-label="Download Float">
+      <a href="https://apps.apple.com/us/app/float-e4f927/id6822096565">
+        App Store<small>Download now</small>
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=io.floatgame.app">
+        Google Play<small>Download now</small>
+      </a>
+    </section>
+  );
+}
 export function ModeDoors() {
   return <section className="portal-modes" id="modes" aria-label="Game modes"><div className="mode-doors">{modes.map((mode, index) => <Link className={`mode-door mode-${mode.slug}`} href={`/${mode.slug}`} key={mode.slug} aria-labelledby={`${mode.slug}-title`} aria-describedby={`${mode.slug}-copy`}><div className="mode-art"><ArtworkSlot asset={artwork[mode.slug]} contain={mode.slug === "campaign"} position="50% 50%" preload={mode.slug === "campaign"} sizes="(max-width: 700px) 94vw, 32vw" /><span className="mode-number" aria-hidden="true">0{index + 1}</span><span className="mode-label eyebrow">{mode.label}</span></div><div className="mode-copy"><div className="mode-title-row"><h3 id={`${mode.slug}-title`}>{mode.title}</h3><span className="mode-arrow" aria-hidden="true">↗</span></div><p id={`${mode.slug}-copy`}>{mode.lines.map(line => <span key={line}>{line}</span>)}</p><p className="mode-note">{mode.note}</p></div></Link>)}</div></section>;
 }
@@ -33,7 +45,4 @@ export function GameGlimpse() {
 }
 export function PortalCinematic() {
   return <section className="portal-cinematic" aria-labelledby="cinematic-title"><div className="portal-section-heading"><h2 id="cinematic-title">Float cinematic</h2><span className="eyebrow">{trailer.embedUrl || trailer.src ? "Now showing" : "Coming soon"}</span></div><div className="portal-screen">{trailer.embedUrl ? <iframe src={trailer.embedUrl} title="Float cinematic" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" /> : trailer.src ? <video controls preload="none" poster={trailer.poster} aria-label="Float cinematic"><source src={trailer.src} /></video> : <div className="portal-screen-placeholder"><span className="eyebrow">Float / Tenet Studios</span><div><p>FLOAT</p><span className="eyebrow">Cinematic coming soon</span></div><span className="eyebrow">The sky is only the beginning.</span></div>}</div></section>;
-}
-export function PortalRelease() {
-  return <section className="portal-release" aria-labelledby="release-title"><Image src="/images/hero/float-key-art.png" alt="" fill sizes="100vw" className="release-sky" /><div><h2 id="release-title">FLOAT</h2><p>Coming December 2026</p><div className="portal-stores" aria-label="Store availability"><a href="https://apps.apple.com/us/app/float-e4f927/id6822096565">App Store<small>Download now</small></a><a href="https://play.google.com/store/apps/details?id=io.floatgame.app">Google Play<small>Download now</small></a></div><small>The sky situation remains unresolved.</small></div></section>;
 }
