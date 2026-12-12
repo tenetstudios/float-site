@@ -20,7 +20,7 @@ export function SiteFooter() {
     <footer className="intelligence-footer">
       <div className="intelligence-downloads">
         <span>Get the game</span>
-        <button disabled><span>App Store</span><small>Coming soon</small></button>
+        <a href="https://apps.apple.com/us/app/float-e4f927/id6822096565"><span>App Store</span><small>Download now</small></a>
         <a href="https://play.google.com/store/apps/details?id=io.floatgame.app"><span>Google Play</span><small>Download now</small></a>
       </div>
       <nav aria-label="Footer navigation">
