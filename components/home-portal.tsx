@@ -29,10 +29,23 @@ export function PortalDownloads() {
   return (
     <section className="portal-stores" aria-label="Download Float">
       <a href="https://apps.apple.com/us/app/float-e4f927/id6822096565">
-        App Store<small>Download now</small>
+        <span className="portal-store-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <rect x="6" y="2" width="12" height="20" rx="2" />
+            <path d="M12 18h.01" />
+          </svg>
+        </span>
+        <span className="portal-store-copy"><small>Download on the</small><strong>App Store</strong></span>
+        <span className="portal-store-arrow" aria-hidden="true">↗</span>
       </a>
       <a href="https://play.google.com/store/apps/details?id=io.floatgame.app">
-        Google Play<small>Download now</small>
+        <span className="portal-store-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+            <path d="M7 4.5v15l13-7.5z" />
+          </svg>
+        </span>
+        <span className="portal-store-copy"><small>Get it on</small><strong>Google Play</strong></span>
+        <span className="portal-store-arrow" aria-hidden="true">↗</span>
       </a>
     </section>
   );
