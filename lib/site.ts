@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 
-export const siteUrl = "https://floatgame.io";
-export const description = "Build your defense. Launch your balloons. Float is a frog-vs-lion strategy game with Campaign, Multiplayer, and Sandbox.";
+export const siteUrl = "https://www.floatgame.io";
+export const homeTitle = "Float - Free Multiplayer Tower Defense for iPhone & Android";
+export const description = "Build walls and defend with frogs, then switch sides and send lion balloons through enemy defenses. Play Float free on iPhone and Android in solo or 1v1 battles.";
+export const storeLinks = {
+  ios: "https://apps.apple.com/us/app/float-e4f927/id6822096565",
+  android: "https://play.google.com/store/apps/details?id=io.floatgame.app",
+};
 export const navigation = [{ href: "/game", label: "Game" }, { href: "/campaign", label: "Campaign" }, { href: "/multiplayer", label: "Multiplayer" }, { href: "/sandbox", label: "Sandbox" }, { href: "/media", label: "Media" }];
 export const routes = ["/", "/game", "/campaign", "/multiplayer", "/sandbox", "/media", "/about", "/privacy", "/terms", "/safety", "/contact", "/delete-account"];
 
 export function pageMetadata(title: string, path: string, summary = description): Metadata {
+  const shareTitle = path === "/" ? title : title + " | Float";
   return {
     title: path === "/" ? { absolute: title } : title,
     description: summary,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: "Float", locale: "en_US", title, description: summary, url: path, images: [{ url: "/images/hero/float-key-art.png", width: 1024, height: 1536, alt: "Float — frogs defend as Lion Balloons ascend beneath a cloud logo" }] },
-    twitter: { card: "summary_large_image", title, description: summary, images: ["/images/hero/float-key-art.png"] },
+    openGraph: { type: "website", siteName: "Float", locale: "en_US", title: shareTitle, description: summary, url: path, images: [{ url: "/images/hero/float-key-art.png", width: 1024, height: 1536, alt: "Float — frogs defend as Lion Balloons ascend beneath a cloud logo" }] },
+    twitter: { card: "summary_large_image", title: shareTitle, description: summary, images: ["/images/hero/float-key-art.png"] },
   };
 }
 

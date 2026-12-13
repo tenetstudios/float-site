@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArtworkSlot } from "@/components/artwork-slot";
-import { artwork, frogUnits, lionUnits, multiplayerCopy, trailer, type Artwork } from "@/lib/site";
+import { artwork, frogUnits, lionUnits, multiplayerCopy, storeLinks, trailer, type Artwork } from "@/lib/site";
 
 export function SectionHeading({ number, label, title, children }: { number: string; label: string; title: string; children?: React.ReactNode }) {
   return <div className="section-heading"><p className="eyebrow">{number} / {label}</p><h2>{title}</h2>{children}</div>;
@@ -10,15 +10,15 @@ function TechnicalFields({ entries }: { entries: { label: string; value: string 
   return <dl className="technical-fields">{entries.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
 }
 
-export function StorePlaceholders() {
-  return <div className="store-links" aria-label="Store availability"><a className="store-placeholder" href="https://apps.apple.com/us/app/float-e4f927/id6822096565"><span>App Store</span><small>Download now</small></a><a className="store-placeholder" href="https://play.google.com/store/apps/details?id=io.floatgame.app"><span>Google Play</span><small>Download now</small></a></div>;
+export function StoreDownloads() {
+  return <div className="store-links" aria-label="Store availability"><a className="store-placeholder" href={storeLinks.ios}><span>App Store</span><small>Download now</small></a><a className="store-placeholder" href={storeLinks.android}><span>Google Play</span><small>Download now</small></a></div>;
 }
 
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <h1 id="hero-title" className="sr-only">FLOAT — Field Report 001</h1>
-      <div className="report-masthead"><p className="eyebrow">Field report 001</p><p className="eyebrow">Coming December 2026</p></div>
+      <div className="report-masthead"><p className="eyebrow">Field report 001</p><p className="eyebrow">Available now</p></div>
       <figure className="opening-figure">
         <ArtworkSlot asset={artwork.hero} className="hero-art" position="50% 43%" preload sizes="100vw" />
         <figcaption><p>Aerial activity has increased.</p><span className="eyebrow">Float / Situation report</span><a href="#situation" aria-label="Read the current situation">Continue <span aria-hidden="true">↓</span></a></figcaption>
@@ -119,7 +119,7 @@ export function TrailerSection() {
 }
 
 export function ReleaseCTA() {
-  return <section className="release-section" id="release"><div className="deployment-heading"><p className="eyebrow">Deployment</p><h2>DECEMBER 2026</h2><p className="caption">Assuming the wall holds.</p></div><div className="deployment-platforms"><p className="eyebrow">Planned distribution</p><StorePlaceholders /></div></section>;
+  return <section className="release-section" id="release"><div className="deployment-heading"><p className="eyebrow">Deployment</p><h2>PLAY FREE</h2><p className="caption">On iPhone and Android.</p></div><div className="deployment-platforms"><p className="eyebrow">Download Float</p><StoreDownloads /></div></section>;
 }
 
 export function PageIntro({ label, title, children }: { label: string; title: string; children: React.ReactNode }) {

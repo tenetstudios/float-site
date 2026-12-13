@@ -1,3 +1,4 @@
+import { StoreDownloads } from "@/components/game-sections";
 import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/site-shell";
@@ -5,9 +6,9 @@ import { pageMetadata } from "@/lib/site";
 import styles from "./campaign.module.css";
 
 export const metadata = pageMetadata(
-  "Solo Campaign",
+  "Solo Tower Defense Campaign",
   "/campaign",
-  "A sky full of challenges. How far can you go? Explore new worlds, unlock new defenses, and take on the Lion Army in Float’s solo campaign.",
+  "Play 25 missions across nine chapters. Guide balloons through enemy walls, defend the skies with frogs and take on the final boss in Float.",
 );
 
 const features = [
@@ -106,7 +107,8 @@ export default function CampaignPage() {
       </div>
 
       <div id="campaign-availability" popover="auto" role="dialog" aria-labelledby="campaign-availability-title" className={styles.availability}>
-        <h2 id="campaign-availability-title">Coming December 2026</h2>
+        <h2 id="campaign-availability-title">Download Float for free</h2>
+        <StoreDownloads />
         <button type="button" popoverTarget="campaign-availability" popoverTargetAction="hide" aria-label="Close">×</button>
       </div>
     </main>

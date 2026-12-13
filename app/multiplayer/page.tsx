@@ -1,12 +1,13 @@
+import { StoreDownloads } from "@/components/game-sections";
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
 import styles from "./multiplayer.module.css";
 
 export const metadata = pageMetadata(
-  "Multiplayer",
+  "1v1 Online Tower Defense",
   "/multiplayer",
-  "Defend as frogs. Attack as lions. Face off above the clouds in Float’s 1v1 online PvP.",
+  "Challenge another player in Float. Build a maze of walls, position your frogs and launch balloons to break through your opponent’s defenses first.",
 );
 
 const features = [
@@ -82,7 +83,8 @@ export default function MultiplayerPage() {
         </section>
       </main>
       <div id="multiplayer-availability" popover="auto" className={styles.availability}>
-        <h2>Coming December 2026</h2>
+        <h2>Download Float for free</h2>
+        <StoreDownloads />
         <button type="button" popoverTarget="multiplayer-availability" popoverTargetAction="hide" aria-label="Close">×</button>
       </div>
     </div>

@@ -2,7 +2,7 @@ import webHero from "@/public/images/hero/float-web-hero.png";
 import Image from "next/image";
 import Link from "next/link";
 import { ArtworkSlot } from "@/components/artwork-slot";
-import { artwork, frogUnits, lionUnits, trailer } from "@/lib/site";
+import { artwork, frogUnits, lionUnits, storeLinks, trailer } from "@/lib/site";
 
 const modes = [
   { slug: "campaign", label: "Solo", title: "Campaign", lines: ["Fight through escalating missions.", "Master both sides.", "Meet the problem at the end."], note: "Situation developing." },
@@ -12,7 +12,7 @@ const modes = [
 export function PortalHero() {
   return (
     <header className="sky-hero" aria-labelledby="portal-title">
-      <h1 id="portal-title" className="sr-only">Float</h1>
+      <h1 id="portal-title" className="sr-only">Float - Tower Defense for iPhone and Android</h1>
       <Image
         src={webHero}
         alt="Float written in clouds above a helmeted frog peeking over a stone wall, with floating castles and red and gold lion balloons in a bright blue sky"
@@ -28,7 +28,7 @@ export function PortalHero() {
 export function PortalDownloads() {
   return (
     <section className="portal-stores" aria-label="Download Float">
-      <a href="https://apps.apple.com/us/app/float-e4f927/id6822096565">
+      <a href={storeLinks.ios}>
         <span className="portal-store-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <rect x="6" y="2" width="12" height="20" rx="2" />
@@ -38,7 +38,7 @@ export function PortalDownloads() {
         <span className="portal-store-copy"><small>Download on the</small><strong>App Store</strong></span>
         <span className="portal-store-arrow" aria-hidden="true">↗</span>
       </a>
-      <a href="https://play.google.com/store/apps/details?id=io.floatgame.app">
+      <a href={storeLinks.android}>
         <span className="portal-store-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
             <path d="M7 4.5v15l13-7.5z" />
