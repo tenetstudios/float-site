@@ -40,5 +40,12 @@ export const multiplayerCopy = {
   title: "Live exercises",
   description: "Build the defense. Launch the attack. Reverse roles.",
 };
-// Set either a local video source or an approved YouTube embed URL when ready.
-export const trailer: { src?: string; embedUrl?: string; poster?: string } = {};
+type TrailerSource = { src?: string; embedUrl?: string; poster?: string };
+
+// The Media page and homepage can publish their trailers independently.
+export const trailer: TrailerSource & { homepage: TrailerSource } = {
+  homepage: {
+    src: "/video/float-one-smug-frog-cinematic.mp4",
+    poster: "/video/smug-frog-faces-furious-admiral.png",
+  },
+};

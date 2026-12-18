@@ -57,5 +57,30 @@ export function GameGlimpse() {
   return <section className="game-glimpse" aria-labelledby="glimpse-title"><div className="glimpse-heading"><h2 id="glimpse-title" className="eyebrow">Known assets</h2><p>Frogs defend. Lions ascend.</p></div><div className="glimpse-sides">{[{ title: "Frogs", asset: artwork.frogsKnownAssets, units: frogUnits, position: "center", role: "Ground crew" }, { title: "Lions", asset: artwork.lionsKnownAssets, units: lionUnits, position: "center", role: "Air traffic" }].map(side => <figure className={`glimpse-side glimpse-${side.title.toLowerCase()}`} key={side.title}><ArtworkSlot asset={side.asset} position={side.position} sizes="(max-width: 700px) 94vw, 45vw" /><figcaption><div><h3>{side.title}</h3><span className="eyebrow">{side.role}</span></div><p>{side.units.map(unit => unit.alt).join(" / ")}</p></figcaption></figure>)}</div></section>;
 }
 export function PortalCinematic() {
-  return <section className="portal-cinematic" aria-labelledby="cinematic-title"><div className="portal-section-heading"><h2 id="cinematic-title">Float cinematic</h2><span className="eyebrow">{trailer.embedUrl || trailer.src ? "Now showing" : "Coming soon"}</span></div><div className="portal-screen">{trailer.embedUrl ? <iframe src={trailer.embedUrl} title="Float cinematic" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" /> : trailer.src ? <video controls preload="none" poster={trailer.poster} aria-label="Float cinematic"><source src={trailer.src} /></video> : <div className="portal-screen-placeholder"><span className="eyebrow">Float / Tenet Studios</span><div><p>FLOAT</p><span className="eyebrow">Cinematic coming soon</span></div><span className="eyebrow">The sky is only the beginning.</span></div>}</div></section>;
+  const { src, embedUrl, poster } = trailer.homepage;
+
+  return (
+    <section className="portal-cinematic" aria-labelledby="cinematic-title">
+      <div className="portal-section-heading">
+        <h2 id="cinematic-title">Float cinematic</h2>
+        <span className="eyebrow">{embedUrl || src ? "Now Showing" : "Coming soon"}</span>
+      </div>
+      <div className="portal-screen">
+        {embedUrl ? (
+          <iframe src={embedUrl} title="Float cinematic" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
+        ) : src ? (
+          <video controls playsInline preload="none" poster={poster} aria-labelledby="cinematic-title">
+            <source src={src} type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+        ) : (
+          <div className="portal-screen-placeholder">
+            <span className="eyebrow">Float / Tenet Studios</span>
+            <div><p>FLOAT</p><span className="eyebrow">Cinematic coming soon</span></div>
+            <span className="eyebrow">The sky is only the beginning.</span>
+          </div>
+        )}
+      </div>
+    </section>
+  );
 }
